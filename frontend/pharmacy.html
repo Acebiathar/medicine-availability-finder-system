@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pharmacy Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav style="
+    background-color:#27ae60; 
+    color:white; 
+    padding:10px 20px; 
+    display:flex; 
+    justify-content:space-between;
+    align-items:center;
+">
+    <div style="font-weight:bold; font-size:18px;">
+        MAF
+    </div>
+    <div>
+        <a href="home.html" style="color:white; margin-right:15px; text-decoration:none;">Home</a>
+        <a href="signup.html" style="color:white; margin-right:15px; text-decoration:none;">Signup</a>
+        <span id="nav-logout" style="cursor:pointer; text-decoration:underline;">Logout</span>
+    </div>
+</nav>
+
+
+
+<div id="dashboard" style="max-width:600px; margin:20px auto;">
+ <div class="container">
+        <h1 id="welcome-text">Welcome, Pharmacy</h1>
+
+        <section id="profile-section">
+            <h3>Update Profile</h3>
+            <form id="profile-form">
+                <input type="text" id="profile-name" placeholder="Pharmacy Name">
+                <input type="text" id="profile-phone" placeholder="Phone Number (+256...)">
+                
+                <label for="district-select">District</label>
+                <select id="district-select">
+                    <option value="">Select District</option>
+                    </select>
+
+                <label for="town-select">Town</label>
+                <select id="town-select">
+                    <option value="">Select Town (Choose District First)</option>
+                    </select>
+
+                <button type="submit" class="btn-save">Save Profile</button>
+            </form>
+        </section>
+
+        <section id="add-medicine-section">
+            <h3>Add Medicine</h3>
+            <form id="add-med-form">
+                <input type="text" id="med-name" placeholder="Medicine Name (e.g., Panadol)" required>
+                <input type="number" id="med-qty" placeholder="Quantity" required>
+                <button type="submit" class="btn-add">Add to Inventory</button>
+            </form>
+        </section>
+
+        <section id="inventory-section">
+            <h3>My Medicines</h3>
+            <div id="med-list">
+                <p>Loading medicines...</p>
+                </div>
+        </section>
+    </div>
+
+    <script src="pharmacy.js"></script>
+<script>
+const navLogout = document.getElementById("nav-logout");
+
+navLogout.addEventListener("click", () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user_id");
+    alert("Logged out successfully!");
+    window.location.href = "login.html"; // redirect to login page
+});
+
+const user = JSON.parse(localStorage.getItem("pharmacy"));
+
+if (!user) {
+    alert("Please login first");
+    location.href = "login.html";
+}
+
+
+</script>
+
+</body>
+</html>

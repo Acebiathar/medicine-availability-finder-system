@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Medicine Availability Finder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav style="
+    background-color:#27ae60; 
+    color:white; 
+    padding:10px 20px; 
+    display:flex; 
+    justify-content:space-between;
+    align-items:center;
+">
+    <div style="font-weight:bold; font-size:18px;">
+        MAF
+    </div>
+    <div>
+        <a href="home.html" style="color:white; margin-right:15px; text-decoration:none;">Home</a>
+        <a href="pharmacy.html" style="color:white; margin-right:15px; text-decoration:none;">Dashboard</a>
+        <a href="signup.html" style="color:white; margin-right:15px; text-decoration:none;">Signup</a>
+        <a href="login.html" style="color:white; text-decoration:none;">Login</a>
+        
+    </div>
+</nav>
+    <h1> MEDICINE AVAILABILITY FINDER (UG)</h1>
+<div class="search-container">
+    <input type="text" id="search-medicine" placeholder="Enter medicine name">
+    
+    <select id="search-district">
+        <option value="">All Districts</option>
+        </select>
+
+    <select id="search-town">
+        <option value="">All Towns</option>
+        </select>
+
+    <button id="search-btn" class="btn-add">Search</button>
+</div>
+
+<div id="results-area" style="margin-top: 20px;">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
